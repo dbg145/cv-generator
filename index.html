@@ -1,16 +1,16 @@
 <!--
  ┌──────────────────────────────────────────────────────────────────────┐
  │ @name         CV generator                                           │
- │ @author       Léa Gallier                                            │
- │ @version      1.0                                                    │
+ │ @author       Léa Gallier (Updated for Alejandro Bernal)             │
+ │ @version      2.3                                                    │
  │ @created      2022-12-19                                             │
- │ @modified     2023-03-17                                             │
- │ @description  Resume CV with dark/light mode and PDF export          │
+ │ @modified     2026-12-02                                             │
+ │ @description  Bilingual Resume CV (ES/EN) with dark/light mode       │
  └──────────────────────────────────────────────────────────────────────┘
 -->
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
     
     <head>
         <meta charset="UTF-8">
@@ -18,7 +18,7 @@
         <meta http-equiv="Permissions-Policy" content="interest-cohort=()">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <title>Responsive Resume CV</title>
+        <title>CV - Alejandro Bernal | Desarrollador Multiplataforma (DAM)</title>
 
         <!-- Import Fontawesome -->
         <script src="https://kit.fontawesome.com/cb81440751.js" crossorigin="anonymous"></script>
@@ -32,6 +32,50 @@
         <link rel="icon" type="image/png" sizes="32x32" href="assets/pictures/favicon/favicon-32x32.png">
         <link rel="icon" type="image/png" sizes="192x192" href="assets/pictures/favicon/android-chrome-192x192.png">
         <link rel="icon" type="image/png" sizes="512x512" href="assets/pictures/favicon/android-chrome-512x512.png">
+    
+        <style>
+            .resume, .resume_left, .resume_right, .home_address, .home_information, .home_link,
+            .profile_description, .experience_description, .certificate_year, .certificate_title,
+            .education_title, .education_studies, .education_year {
+                min-width: 0;
+                max-width: 100%;
+                overflow-wrap: anywhere;
+                word-break: break-word;
+            }
+            .home_link {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.35rem;
+                max-width: 100%;
+            }
+            .interests_container {
+                display: grid !important;
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                gap: 1.25rem 0.5rem !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                box-sizing: border-box;
+            }
+            .interests_content {
+                min-width: 0;
+                max-width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                overflow-wrap: break-word;
+                word-break: break-word;
+            }
+            /* Hide PDF download buttons */
+            #download-button, #resume-button, .home_button-movil, .generate-pdf {
+                display: none !important;
+            }
+            /* Add clean spacing at top of left column since image is removed */
+            .home_data {
+                padding-top: 1.25rem;
+            }
+        </style>
+
     </head>
 
     <body>
@@ -44,49 +88,43 @@
 
                         <li class="nav_item">
                             <a href="#home" class="nav_link active-link">
-                                <i class="fa-solid fa-house nav_icon"></i>Home
+                                <i class="fa-solid fa-house nav_icon"></i><span data-i18n="nav_home">Inicio</span>
                             </a>
                         </li>
 
                         <li class="nav_item">
                             <a href="#profile" class="nav_link">
-                                <i class="fa-solid fa-user nav_icon"></i>Profile
+                                <i class="fa-solid fa-user nav_icon"></i><span data-i18n="nav_profile">Perfil</span>
                             </a>
                         </li>
 
                         <li class="nav_item">
                             <a href="#skills" class="nav_link">
-                                <i class="fa-solid fa-computer nav_icon"></i>Skills
+                                <i class="fa-solid fa-computer nav_icon"></i><span data-i18n="nav_skills">Habilidades</span>
                             </a>
                         </li>
 
                         <li class="nav_item">
                             <a href="#languages" class="nav_link">
-                                <i class="fa-solid fa-comments nav_icon"></i>Languages
+                                <i class="fa-solid fa-comments nav_icon"></i><span data-i18n="nav_languages">Idiomas</span>
                             </a>
                         </li>
 
                         <li class="nav_item">
                             <a href="#experience" class="nav_link">
-                                <i class="fa-solid fa-briefcase nav_icon"></i>Experiences
-                            </a>
-                        </li>
-
-                        <li class="nav_item">
-                            <a href="#certificates" class="nav_link">
-                                <i class="fa-solid fa-graduation-cap nav_icon"></i>Certificates
+                                <i class="fa-solid fa-briefcase nav_icon"></i><span data-i18n="nav_experience">Experiencia</span>
                             </a>
                         </li>
 
                         <li class="nav_item">
                             <a href="#education" class="nav_link">
-                                <i class="fa-solid fa-book-bookmark nav_icon"></i>Education
+                                <i class="fa-solid fa-book-bookmark nav_icon"></i><span data-i18n="nav_education">Educación</span>
                             </a>
                         </li>
 
                         <li class="nav_item">
                             <a href="#interests" class="nav_link">
-                                <i class="fa-solid fa-icons nav_icon"></i>Interests
+                                <i class="fa-solid fa-icons nav_icon"></i><span data-i18n="nav_interests">Intereses</span>
                             </a>
                         </li>
 
@@ -109,100 +147,106 @@
                         <div class="home_container section bd-grid">
 
                             <div class="home_data bd-grid">
-                                <img src="assets/pictures/profile.png" alt="Icon picture" class="home_img" id="home-img">
-                                <!--<img alt="Icon picture" class="home_img" id="home-img">-->
                                 <h1 class="home_title">Alejandro Bernal</h1>
-                                <h3 class="home_profession">Estudiante</h3>
-                                <div>
-                                    <a download="" id="download-button" class="home_button-movil">Download</a>
-                                </div>
+                                <h3 class="home_profession" data-i18n="profession">Desarrollador Multiplataforma (DAM)</h3>
                             </div>
 
                             <div class="home_address bd-grid">
                                 <span class="home_information">
-                                    <i class="fa-solid fa-location-dot home_icon"></i> Pilas, Sevilla
+                                    <i class="fa-solid fa-location-dot home_icon"></i> Pilas, Sevilla (España)
                                 </span>
                                 <span class="home_information">
-                                    <a href="mailto:leagallier.lag@gmail.com" class="home_link">
+                                    <a href="mailto:alejandrobernalreal145@gmail.com" class="home_link">
                                         <i class="fa-solid fa-envelope home_icon"></i> alejandrobernalreal145@gmail.com
                                     </a>
                                 </span>
                                 <span class="home_information">
                                     <a href="tel:+34623019738" class="home_link">
-                                        <i class="fa-solid fa-phone home_icon"></i> 623 01 97 38
+                                        <i class="fa-solid fa-phone home_icon"></i> +34 623 01 97 38
                                     </a>
                                 </span>
                             </div>
                         </div>
 
-                        <!-- Theme change button -->
-                        <i class="fa-solid fa-moon change-theme" title="Theme" id="theme-button"></i>
-
-                        <!-- Button to generate and download the pdf. Available for desktop. -->
-                        <i class="fa-solid fa-download generate-pdf" title="Generate PDF" id="resume-button"></i>
+                        <!-- Theme & Language change button (Modo Oscuro = Inglés / Modo Claro = Español) -->
+                        <i class="fa-solid fa-moon change-theme" title="Cambiar a Modo Oscuro e Inglés / Switch to Dark Mode & English" id="theme-button"></i>
 
                     </section>
 
                     <!-- SOCIAL -->
                     <section class="social section">
-                        <h2 class="section-title">Social</h2>
+                        <h2 class="section-title" data-i18n="social_title">Social</h2>
 
                         <div class="social_container bd-grid">
-                            <a href="https://github.com/dbg145" target="_blank" class="social_link">
+                            <a href="https://github.com/dbg145" target="_blank" rel="noopener noreferrer" class="social_link">
                                 <i class="fa-brands fa-github social_icon"></i> @dbg145
+                            </a>
+                            <a href="https://www.instagram.com/alejandrobernal_07/" target="_blank" rel="noopener noreferrer" class="social_link">
+                                <i class="fa-brands fa-instagram social_icon"></i> @alejandrobernal_07
                             </a>
                         </div>
                     </section>
 
                     <!-- PROFILE -->
                     <section class="profile section" id="profile">
-                        <h2 class="section-title">Perfil</h2>
+                        <h2 class="section-title" data-i18n="profile_title">Perfil</h2>
 
-                        <p class="profile_description">
-                            Actualmente soy estudiante en el instituto Torre del Rey en Pilas, estoy en mi primer año de grado 
-                            superior de DAM y despues de acabar el segundo año hare una carrera de ingenieria.
+                        <p class="profile_description" data-i18n="profile_desc">
+                            Estudiante de 2º de DAM en el I.E.S. Torre del Rey (Pilas, Sevilla), apasionado por el desarrollo de software y con gran motivación por aprender nuevos lenguajes y frameworks. Al finalizar el ciclo, mi objetivo es estudiar Ingeniería Informática a distancia mientras trabajo en el sector tecnológico.
                         </p>
                     </section>
 
                     <!-- SKILLS  -->
                     <section class="skills section" id="skills">
-                        <h2 class="section-title">Habilidades</h2>
+                        <h2 class="section-title" data-i18n="skills_title">Habilidades</h2>
                         <div class="skills_container">
                             <div class="skills_content bd-grid">
                                 <div class="skills_name">
-                                    <span class="skills_text">CSS</span>
+                                    <span class="skills_text">Python</span>
                                     <div class="skills_box">
-                                        <span class="skills_progress" style="width: 75%;"></span>
+                                        <span class="skills_progress" style="width: 100%;"></span>
                                     </div>
                                 </div>
                                 <div class="skills_name">
-                                    <span class="skills_text">Git</span>
+                                    <span class="skills_text">Flutter</span>
                                     <div class="skills_box">
-                                        <span class="skills_progress" style="width: 70%;"></span>
+                                        <span class="skills_progress" style="width: 100%;"></span>
                                     </div>
                                 </div>
                                 <div class="skills_name">
-                                    <span class="skills_text">HTML</span>
+                                    <span class="skills_text">Kotlin</span>
                                     <div class="skills_box">
-                                        <span class="skills_progress" style="width: 60%;"></span>
+                                        <span class="skills_progress" style="width: 100%;"></span>
                                     </div>
                                 </div>
                                 <div class="skills_name">
                                     <span class="skills_text">Java</span>
                                     <div class="skills_box">
-                                        <span class="skills_progress" style="width: 60%;"></span>
+                                        <span class="skills_progress" style="width: 100%;"></span>
                                     </div>
                                 </div>
                                 <div class="skills_name">
                                     <span class="skills_text">MySQL</span>
                                     <div class="skills_box">
-                                        <span class="skills_progress" style="width: 70%;"></span>
+                                        <span class="skills_progress" style="width: 100%;"></span>
+                                    </div>
+                                </div>
+                                <div class="skills_name">
+                                    <span class="skills_text">HTML & CSS</span>
+                                    <div class="skills_box">
+                                        <span class="skills_progress" style="width: 100%;"></span>
+                                    </div>
+                                </div>
+                                <div class="skills_name">
+                                    <span class="skills_text">Git</span>
+                                    <div class="skills_box">
+                                        <span class="skills_progress" style="width: 100%;"></span>
                                     </div>
                                 </div>
                                 <div class="skills_name">
                                     <span class="skills_text">C</span>
                                     <div class="skills_box">
-                                        <span class="skills_progress" style="width: 40%;"></span>
+                                        <span class="skills_progress" style="width: 100%;"></span>
                                     </div>
                                 </div>
                             </div>
@@ -212,12 +256,12 @@
 
                     <!-- LANGUAGES -->
                     <section class="languages section" id="languages">
-                        <h2 class="section-title">Idiomas</h2>
+                        <h2 class="section-title" data-i18n="languages_title">Idiomas</h2>
 
                         <div class="languages_container">
                             <ul class="languages_content bd-grid">
                                 <li class="languages_name">
-                                    <span class="languages_text">Español</span>
+                                    <span class="languages_text" data-i18n="lang_es">Español (Nativo)</span>
                                     <span class="languages_stars">
                                         <i class="fa-solid fa-star"></i>
                                         <i class="fa-solid fa-star"></i>
@@ -227,7 +271,7 @@
                                     </span>
                                 </li>
                                 <li class="languages_name">
-                                    <span class="languages_text">Inglés</span>
+                                    <span class="languages_text" data-i18n="lang_en">Inglés (Avanzado)</span>
                                     <span class="languages_stars">
                                         <i class="fa-solid fa-star"></i>
                                         <i class="fa-solid fa-star"></i>
@@ -246,7 +290,7 @@
 
                     <!-- EXPERIENCE -->
                     <section class="experience section" id="experience">
-                        <h2 class="section-title">Experiencia</h2>
+                        <h2 class="section-title" data-i18n="exp_title">Experiencia</h2>
 
                         <div class="experience_container bd-grid">
                             <div class="experience_content">
@@ -254,60 +298,20 @@
                                     <span class="experience_rounder"></span>
                                 </div>
                                 <div class="experience_data bd-grid">
-                                    <h3 class="experience_title">Recepcionista</h3>
+                                    <h3 class="experience_title" data-i18n="exp1_title">Recepcionista y Apoyo Operativo (Prácticas)</h3>
                                     <span class="experience_company">Lantana - Pilas, Sevilla</span>
-                                    <span class="experience_year">Enero 2026 - Febredo 2026</span>
-                                    <p class="experience_description">
-                                        Trabaje en esta compañia de practicas por por el grado, tranaje de recepcionista y tambien
-                                        y realice otras tareas variadas ayudando  en el establecimiento                                    </p>
+                                    <span class="experience_year" data-i18n="exp1_date">Enero 2026 - Febrero 2026</span>
+                                    <p class="experience_description" data-i18n="exp1_desc">
+                                        Prácticas formativas desempeñando funciones de atención directa al cliente en recepción, gestión administrativa y apoyo operativo general en el establecimiento, fortaleciendo habilidades de comunicación y trabajo en equipo.
+                                    </p>
                                 </div>
                             </div>
                         </div>
                     </section>
-
-                    <!-- CERTIFICATES 
-                    <section class="certificate section" id="certificates">
-                        <h2 class="section-title">Certificates</h2>
-
-                        <div class="certificate_container bd-grid">
-                            <div class="certificate_content">
-                                <div class="certificate_item">
-                                    <span class="certificate_rounder"></span>
-                                </div>
-                                <div class="certificate_data bd-grid">
-                                    <h3 class="certificate_year">2023</h3>
-                                    <span class="certificate_title">Masters in Computer Science</span>
-                                </div>
-                            </div>
-                            <div class="certificate_content">
-                                <div class="certificate_item">
-                                    <span class="certificate_rounder"></span>
-                                </div>
-                                <div class="certificate_data bd-grid">
-                                    <h3 class="certificate_year">2021</h3>
-                                    <span class="certificate_title">Bachelor in Computer Science
-                                        <span class="certificate_honours">with honours</span>
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="certificate_content">
-                                <div class="certificate_item">
-                                    <span class="certificate_rounder"></span>
-                                </div>
-                                <div class="certificate_data bd-grid">
-                                    <h3 class="certificate_year">2018</h3>
-                                    <span class="certificate_title">High School diploma in Sciences, speciality Mathematics
-                                        <span class="certificate_honours">with honours</span>
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                    -->
                     
                     <!-- EDUCATION -->
                     <section class="education section" id="education">
-                        <h2 class="section-title">Educacion</h2>
+                        <h2 class="section-title" data-i18n="edu_title">Educación</h2>
 
                         <div class="education_container bd-grid">
                             <div class="education_content">
@@ -316,7 +320,18 @@
                                     <span class="education_line"></span>
                                 </div>
                                 <div class="education_data bd-grid">
-                                    <h3 class="education_title">Bachillerato de tecnología</h3>
+                                    <h3 class="education_title" data-i18n="edu1_title">Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)</h3>
+                                    <span class="education_studies">I.E.S. Torre del Rey - Pilas, Sevilla</span>
+                                    <span class="education_year" data-i18n="edu1_date">2025 - 2027 (En curso - 2º año)</span>
+                                </div>
+                            </div>
+                            <div class="education_content">
+                                <div class="education_time">
+                                    <span class="education_rounder"></span>
+                                    <span class="education_line"></span>
+                                </div>
+                                <div class="education_data bd-grid">
+                                    <h3 class="education_title" data-i18n="edu2_title">Bachillerato de Tecnología</h3>
                                     <span class="education_studies">I.E.S. Torre del Rey - Pilas, Sevilla</span>
                                     <span class="education_year">2023 - 2025</span>
                                 </div>
@@ -326,7 +341,7 @@
                                     <span class="education_rounder"></span>
                                 </div>
                                 <div class="education_data bd-grid">
-                                    <h3 class="education_title">Educacion Secundaria Obligatoria</h3>
+                                    <h3 class="education_title" data-i18n="edu3_title">Educación Secundaria Obligatoria (ESO)</h3>
                                     <span class="education_studies">I.E.S. Torre del Rey - Pilas, Sevilla</span>
                                     <span class="education_year">2019 - 2023</span>
                                 </div>
@@ -334,29 +349,49 @@
                         </div>
                     </section>
 
+                    <!-- SOFT SKILLS / VALUE PROPOSITION -->
+                    <section class="certificates section" id="soft-skills">
+                        <h2 class="section-title" data-i18n="soft_title">Competencias Clave</h2>
+
+                        <div class="certificate_container bd-grid">
+                            <div class="certificate_content">
+                                <div class="certificate_data bd-grid">
+                                    <h3 class="certificate_title" data-i18n="soft1_title">Aprendizaje Rápido y Versatilidad Tecnológica</h3>
+                                    <span class="certificate_year" data-i18n="soft1_desc">Gran interés y facilidad para adoptar nuevos lenguajes de programación, herramientas y entornos de desarrollo.</span>
+                                </div>
+                            </div>
+                            <div class="certificate_content">
+                                <div class="certificate_data bd-grid">
+                                    <h3 class="certificate_title" data-i18n="soft2_title">Orientación al Cliente y Trabajo en Equipo</h3>
+                                    <span class="certificate_year" data-i18n="soft2_desc">Experiencia en trato directo con el público, resolución de incidencias y colaboración activa en entornos multidisciplinares.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
                     <!-- INTERESTS -->
                     <section class="interests section" id="interests">
-                        <h2 class="section-title">Intereses</h2>
+                        <h2 class="section-title" data-i18n="interests_title">Intereses</h2>
                         <div class="interests_container bd-grid">
                             <div class="interests_content">
-                                <i class="fa-solid fa-paw interests_icon"></i>
-                                <span class="interests_name">Animals</span>
-                            </div>
-                            <div class="interests_content">
-                                <i class="fa-solid fa-book interests_icon"></i>
-                                <span class="interests_name">Anime/Reading</span>
-                            </div>
-                            <div class="interests_content">
                                 <i class="fa-solid fa-code interests_icon"></i>
-                                <span class="interests_name">Program</span>
+                                <span class="interests_name" data-i18n="int_code">Programación</span>
                             </div>
                             <div class="interests_content">
-                                <i class="fa-solid fa-gamepad interests_icon"></i>
-                                <span class="interests_name">Video games</span>
+                                <i class="fa-solid fa-microchip interests_icon"></i>
+                                <span class="interests_name" data-i18n="int_tech">Nuevas Tecnologías</span>
                             </div>
                             <div class="interests_content">
                                 <i class="fa-solid fa-dumbbell interests_icon"></i>
-                                <span class="interests_name">Exercise</span>
+                                <span class="interests_name" data-i18n="int_sport">Deporte</span>
+                            </div>
+                            <div class="interests_content">
+                                <i class="fa-solid fa-book interests_icon"></i>
+                                <span class="interests_name" data-i18n="int_read">Lectura / Anime</span>
+                            </div>
+                            <div class="interests_content">
+                                <i class="fa-solid fa-gamepad interests_icon"></i>
+                                <span class="interests_name" data-i18n="int_games">Videojuegos</span>
                             </div>
                         </div>
                     </section>
@@ -369,14 +404,122 @@
             <i class="fa-solid fa-arrow-up scrolltop_icon"></i>
         </a>
 
-        <!-- HTML2PDF.js -->
-            <!-- Version 0.8.0 -->
-        <!-- <script src="assets/javascripts/html2pdf.v0.8.0.bundle.min.js"></script> -->
-            <!-- Version 0.9.3 -->
-        <script src="assets/javascripts/html2pdf.v0.9.3.bundle.min.js"></script>
-
         <!-- Main Javascript file -->
         <script src="assets/javascripts/main.js"></script>
+
+        <!-- Bilingual Theme Switcher Script (Light Mode = Spanish | Dark Mode = English) -->
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const translations = {
+                    es: {
+                        nav_home: "Inicio",
+                        nav_profile: "Perfil",
+                        nav_skills: "Habilidades",
+                        nav_languages: "Idiomas",
+                        nav_experience: "Experiencia",
+                        nav_education: "Educación",
+                        nav_interests: "Intereses",
+                        profession: "Desarrollador Multiplataforma (DAM)",
+                        download: "Descargar CV",
+                        social_title: "Social",
+                        profile_title: "Perfil",
+                        profile_desc: "Estudiante de 2º de DAM en el I.E.S. Torre del Rey (Pilas, Sevilla), apasionado por el desarrollo de software y con gran motivación por aprender nuevos lenguajes y frameworks. Al finalizar el ciclo, mi objetivo es estudiar Ingeniería Informática a distancia mientras trabajo en el sector tecnológico.",
+                        skills_title: "Habilidades",
+                        languages_title: "Idiomas",
+                        lang_es: "Español (Nativo)",
+                        lang_en: "Inglés (Avanzado)",
+                        exp_title: "Experiencia",
+                        exp1_title: "Recepcionista y Apoyo Operativo (Prácticas)",
+                        exp1_date: "Enero 2026 - Febrero 2026",
+                        exp1_desc: "Prácticas formativas desempeñando funciones de atención directa al cliente en recepción, gestión administrativa y apoyo operativo general en el establecimiento, fortaleciendo habilidades de comunicación y trabajo en equipo.",
+                        edu_title: "Educación",
+                        edu1_title: "Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)",
+                        edu1_date: "2025 - 2027 (En curso - 2º año)",
+                        edu2_title: "Bachillerato de Tecnología",
+                        edu3_title: "Educación Secundaria Obligatoria (ESO)",
+                        soft_title: "Competencias Clave",
+                        soft1_title: "Aprendizaje Rápido y Versatilidad Tecnológica",
+                        soft1_desc: "Gran interés y facilidad para adoptar nuevos lenguajes de programación, herramientas y entornos de desarrollo.",
+                        soft2_title: "Orientación al Cliente y Trabajo en Equipo",
+                        soft2_desc: "Experiencia en trato directo con el público, resolución de incidencias y colaboración activa en entornos multidisciplinares.",
+                        interests_title: "Intereses",
+                        int_code: "Programación",
+                        int_tech: "Nuevas Tecnologías",
+                        int_sport: "Deporte",
+                        int_read: "Lectura / Anime",
+                        int_games: "Videojuegos"
+                    },
+                    en: {
+                        nav_home: "Home",
+                        nav_profile: "Profile",
+                        nav_skills: "Skills",
+                        nav_languages: "Languages",
+                        nav_experience: "Experience",
+                        nav_education: "Education",
+                        nav_interests: "Interests",
+                        profession: "Multiplatform Software Developer (DAM)",
+                        download: "Download CV",
+                        social_title: "Social",
+                        profile_title: "Profile",
+                        profile_desc: "2nd-year DAM software development student at I.E.S. Torre del Rey (Pilas, Seville), passionate about programming and eager to learn new languages and frameworks. After graduating, I plan to study Computer Engineering remotely while working in the tech industry.",
+                        skills_title: "Skills",
+                        languages_title: "Languages",
+                        lang_es: "Spanish (Native)",
+                        lang_en: "English (Advanced)",
+                        exp_title: "Experience",
+                        exp1_title: "Receptionist & Operational Support (Internship)",
+                        exp1_date: "January 2026 - February 2026",
+                        exp1_desc: "Completed a curricular internship handling front-desk customer service, administrative tasks, and general operational support, strengthening communication, problem-solving, and teamwork skills.",
+                        edu_title: "Education",
+                        edu1_title: "Higher Technician in Multiplatform Application Development (DAM)",
+                        edu1_date: "2025 - 2027 (In progress - 2nd Year)",
+                        edu2_title: "Technology High School Diploma (Bachillerato)",
+                        edu3_title: "Compulsory Secondary Education (ESO)",
+                        soft_title: "Core Competencies",
+                        soft1_title: "Fast Learner & Tech Adaptability",
+                        soft1_desc: "Strong enthusiasm and agility in learning new programming languages, software architectures, and development tools.",
+                        soft2_title: "Customer Focus & Teamwork",
+                        soft2_desc: "Hands-on experience dealing directly with clients, resolving daily issues, and collaborating effectively in team environments.",
+                        interests_title: "Interests",
+                        int_code: "Programming",
+                        int_tech: "New Technologies",
+                        int_sport: "Fitness & Sports",
+                        int_read: "Reading / Anime",
+                        int_games: "Video Games"
+                    }
+                };
+
+                const themeButton = document.getElementById('theme-button');
+
+                function updateLanguageByTheme() {
+                    // Comprueba si el body tiene la clase 'dark-theme' (usada habitualmente en esta plantilla)
+                    const isDark = document.body.classList.contains('dark-theme');
+                    const lang = isDark ? 'en' : 'es';
+                    document.documentElement.lang = lang;
+
+                    document.querySelectorAll('[data-i18n]').forEach(el => {
+                        const key = el.getAttribute('data-i18n');
+                        if (translations[lang] && translations[lang][key]) {
+                            el.textContent = translations[lang][key];
+                        }
+                    });
+                }
+
+                // Sincronizar al cargar la página (por si quedó guardado el modo oscuro en localStorage)
+                setTimeout(updateLanguageByTheme, 50);
+
+                // Sincronizar cada vez que se pulsa el botón de tema
+                if (themeButton) {
+                    themeButton.addEventListener('click', () => {
+                        setTimeout(updateLanguageByTheme, 10);
+                    });
+                }
+
+                // Observador adicional por si main.js cambia la clase de forma asíncrona
+                const observer = new MutationObserver(updateLanguageByTheme);
+                observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+            });
+        </script>
     </body>
 
 </html>
