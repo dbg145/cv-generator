@@ -1,14 +1,3 @@
-<!--
- ┌──────────────────────────────────────────────────────────────────────┐
- │ @name         CV generator                                           │
- │ @author       Léa Gallier (Updated for Alejandro Bernal)             │
- │ @version      2.3                                                    │
- │ @created      2022-12-19                                             │
- │ @modified     2026-12-02                                             │
- │ @description  Bilingual Resume CV (ES/EN) with dark/light mode       │
- └──────────────────────────────────────────────────────────────────────┘
--->
-
 <!DOCTYPE html>
 <html lang="es">
     
@@ -20,13 +9,10 @@
 
         <title>CV - Alejandro Bernal | Desarrollador Multiplataforma (DAM)</title>
 
-        <!-- Import Fontawesome -->
         <script src="https://kit.fontawesome.com/cb81440751.js" crossorigin="anonymous"></script>
 
-        <!-- Import stylesheets in CSS3 -->
         <link rel="stylesheet" href="assets/stylesheets/style.css" type="text/css">
 
-        <!-- Favicon -->
         <link rel="apple-touch-icon" sizes="180x180" href="assets/pictures/favicon/apple-touch-icon.png">
         <link rel="icon" type="image/png" sizes="16x16" href="assets/pictures/favicon/favicon-16x16.png">
         <link rel="icon" type="image/png" sizes="32x32" href="assets/pictures/favicon/favicon-32x32.png">
@@ -80,7 +66,7 @@
 
     <body>
         <header class="l-header" id="header">
-            <!-- Nav menu -->
+            
             <nav class="nav bd-container">
                 <a href="#" class="nav_logo">Alejandro Bernal</a>
                 <div class="nav_menu" id="nav-menu">
@@ -138,11 +124,10 @@
         </header>
 
         <main class="l-main bd-container">
-            <!-- Resume CV -->
+            
             <div class="resume" id="area-cv">
                 <div class="resume_left">
 
-                    <!-- HOME -->
                     <section class="home" id="home">
                         <div class="home_container section bd-grid">
 
@@ -168,12 +153,10 @@
                             </div>
                         </div>
 
-                        <!-- Theme & Language change button (Modo Oscuro = Inglés / Modo Claro = Español) -->
                         <i class="fa-solid fa-moon change-theme" title="Cambiar a Modo Oscuro e Inglés / Switch to Dark Mode & English" id="theme-button"></i>
 
                     </section>
 
-                    <!-- SOCIAL -->
                     <section class="social section">
                         <h2 class="section-title" data-i18n="social_title">Social</h2>
 
@@ -187,7 +170,6 @@
                         </div>
                     </section>
 
-                    <!-- PROFILE -->
                     <section class="profile section" id="profile">
                         <h2 class="section-title" data-i18n="profile_title">Perfil</h2>
 
@@ -196,7 +178,6 @@
                         </p>
                     </section>
 
-                    <!-- SKILLS  -->
                     <section class="skills section" id="skills">
                         <h2 class="section-title" data-i18n="skills_title">Habilidades</h2>
                         <div class="skills_container">
@@ -254,7 +235,6 @@
 
                     </section>
 
-                    <!-- LANGUAGES -->
                     <section class="languages section" id="languages">
                         <h2 class="section-title" data-i18n="languages_title">Idiomas</h2>
 
@@ -288,7 +268,6 @@
 
                 <div class="resume_right">
 
-                    <!-- EXPERIENCE -->
                     <section class="experience section" id="experience">
                         <h2 class="section-title" data-i18n="exp_title">Experiencia</h2>
 
@@ -308,8 +287,7 @@
                             </div>
                         </div>
                     </section>
-                    
-                    <!-- EDUCATION -->
+
                     <section class="education section" id="education">
                         <h2 class="section-title" data-i18n="edu_title">Educación</h2>
 
@@ -349,7 +327,6 @@
                         </div>
                     </section>
 
-                    <!-- SOFT SKILLS / VALUE PROPOSITION -->
                     <section class="certificates section" id="soft-skills">
                         <h2 class="section-title" data-i18n="soft_title">Competencias Clave</h2>
 
@@ -369,7 +346,6 @@
                         </div>
                     </section>
 
-                    <!-- INTERESTS -->
                     <section class="interests section" id="interests">
                         <h2 class="section-title" data-i18n="interests_title">Intereses</h2>
                         <div class="interests_container bd-grid">
@@ -385,14 +361,6 @@
                                 <i class="fa-solid fa-dumbbell interests_icon"></i>
                                 <span class="interests_name" data-i18n="int_sport">Deporte</span>
                             </div>
-                            <div class="interests_content">
-                                <i class="fa-solid fa-book interests_icon"></i>
-                                <span class="interests_name" data-i18n="int_read">Lectura / Anime</span>
-                            </div>
-                            <div class="interests_content">
-                                <i class="fa-solid fa-gamepad interests_icon"></i>
-                                <span class="interests_name" data-i18n="int_games">Videojuegos</span>
-                            </div>
                         </div>
                     </section>
 
@@ -404,10 +372,8 @@
             <i class="fa-solid fa-arrow-up scrolltop_icon"></i>
         </a>
 
-        <!-- Main Javascript file -->
         <script src="assets/javascripts/main.js"></script>
 
-        <!-- Bilingual Theme Switcher Script (Light Mode = Spanish | Dark Mode = English) -->
         <script>
             document.addEventListener('DOMContentLoaded', () => {
                 const translations = {
@@ -446,8 +412,6 @@
                         int_code: "Programación",
                         int_tech: "Nuevas Tecnologías",
                         int_sport: "Deporte",
-                        int_read: "Lectura / Anime",
-                        int_games: "Videojuegos"
                     },
                     en: {
                         nav_home: "Home",
@@ -484,15 +448,13 @@
                         int_code: "Programming",
                         int_tech: "New Technologies",
                         int_sport: "Fitness & Sports",
-                        int_read: "Reading / Anime",
-                        int_games: "Video Games"
                     }
                 };
 
                 const themeButton = document.getElementById('theme-button');
 
                 function updateLanguageByTheme() {
-                    // Comprueba si el body tiene la clase 'dark-theme' (usada habitualmente en esta plantilla)
+                    
                     const isDark = document.body.classList.contains('dark-theme');
                     const lang = isDark ? 'en' : 'es';
                     document.documentElement.lang = lang;
@@ -505,17 +467,14 @@
                     });
                 }
 
-                // Sincronizar al cargar la página (por si quedó guardado el modo oscuro en localStorage)
                 setTimeout(updateLanguageByTheme, 50);
 
-                // Sincronizar cada vez que se pulsa el botón de tema
                 if (themeButton) {
                     themeButton.addEventListener('click', () => {
                         setTimeout(updateLanguageByTheme, 10);
                     });
                 }
 
-                // Observador adicional por si main.js cambia la clase de forma asíncrona
                 const observer = new MutationObserver(updateLanguageByTheme);
                 observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
             });
